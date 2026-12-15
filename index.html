@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Góp gạo nuôi em</title>
-<meta name="claude:search" content="Trang góp gạo (donate) đơn giản bằng tiếng Việt: chọn số tiền rồi quét mã VietQR để chuyển khoản vào tài khoản Vietcombank. Có nút sao chép số tài khoản và nội dung chuyển khoản. Giao diện tối, một cột, dùng trên điện thoại.">
+<title>Ủng hộ Thoả</title>
+<meta name="claude:search" content="Trang donate đơn giản bằng tiếng Việt: chọn số tiền rồi quét mã VietQR để chuyển khoản vào tài khoản Vietcombank. Có nút sao chép số tài khoản và nội dung chuyển khoản. Giao diện tối, một cột, dùng trên điện thoại.">
 <style>
 :root{--bg:#0b1020;--card:#141b34;--line:#26305a;--tx:#eef1ff;--mut:#9aa5d1;--ac:#ff5c8a;--ac2:#ffb347}
 *{box-sizing:border-box}
@@ -32,8 +32,8 @@ textarea{resize:none;height:72px}
 </style>
 <section class="hero">
   <div class="av" id="av">T</div>
-  <h1 id="title">Góp gạo nuôi em 🍚</h1>
-  <p>Cảm ơn bạn đã ghé xem và góp gạo nuôi mình!</p>
+  <h1 id="title">Ủng hộ Thoả ☕</h1>
+  <p>Cảm ơn bạn đã ghé xem và ủng hộ mình!</p>
 </section>
 
 <section class="card">
@@ -67,7 +67,7 @@ textarea{resize:none;height:72px}
   <div class="row"><div><small>Số tài khoản</small><b id="acc">0731000683886</b></div><button class="cp" data-c="acc">Sao chép</button></div>
   <div class="row"><div><small>Chủ tài khoản</small><b id="owner">NGUYEN DUC THOA</b></div></div>
 </section>
-<p class="foot">Mỗi hạt gạo góp vào đều là động lực để mình làm thêm nhiều thứ hay ho 💖</p>
+<p class="foot">Mỗi sự ủng hộ đều là động lực để mình làm thêm nhiều thứ hay ho 💖</p>
 </main>
 
 <script>//---------------------------------------------------------------------
@@ -2376,7 +2376,7 @@ var BANK_BIN=BK[1], ACC=(Q.get("stk")||"0731000683886").replace(/\D/g,"")||"0731
 var OWNER=(Q.get("ten")||"NGUYEN DUC THOA").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,"d").replace(/[^A-Za-z ]/g,"").toUpperCase().trim().slice(0,40);
 var SHOW=(Q.get("hien")||"Thoả").slice(0,20), PRESETS=[10000,20000,50000,100000,200000,500000];
 document.getElementById("bankname").textContent=BK[0];document.getElementById("acc").textContent=ACC;document.getElementById("owner").textContent=OWNER;
-document.getElementById("av").textContent=SHOW.charAt(0).toUpperCase();document.title="Góp gạo nuôi em";
+document.getElementById("title").textContent="Ủng hộ "+SHOW+" ☕";document.getElementById("av").textContent=SHOW.charAt(0).toUpperCase();document.title="Ủng hộ "+SHOW;
 var $=function(i){return document.getElementById(i)};
 function noAccent(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").replace(/[^A-Za-z0-9 ]/g,"").replace(/\s+/g," ").trim();}
 function tlv(id,v){return id+String(v.length).padStart(2,"0")+v;}
