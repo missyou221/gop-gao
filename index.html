@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ủng hộ Thoả</title>
-<meta name="claude:search" content="Trang donate đơn giản bằng tiếng Việt: chọn số tiền rồi quét mã VietQR để chuyển khoản vào tài khoản Vietcombank. Có nút sao chép số tài khoản và nội dung chuyển khoản. Giao diện tối, một cột, dùng trên điện thoại.">
+<title>Góp gạo nuôi em</title>
+<meta name="claude:search" content="Trang góp gạo (donate) đơn giản bằng tiếng Việt: chọn số tiền rồi quét mã VietQR để chuyển khoản vào tài khoản Vietcombank. Có nút sao chép số tài khoản và nội dung chuyển khoản. Giao diện tối, một cột, dùng trên điện thoại.">
 <style>
 :root{--bg:#0b1020;--card:#141b34;--line:#26305a;--tx:#eef1ff;--mut:#9aa5d1;--ac:#ff5c8a;--ac2:#ffb347}
 *{box-sizing:border-box}
@@ -32,8 +32,8 @@ textarea{resize:none;height:72px}
 </style>
 <section class="hero">
   <div class="av" id="av">T</div>
-  <h1 id="title">Ủng hộ Thoả ☕</h1>
-  <p>Cảm ơn bạn đã ghé xem và ủng hộ mình!</p>
+  <h1 id="title">Góp gạo nuôi em 🍚</h1>
+  <p>Cảm ơn bạn đã ghé xem và góp gạo nuôi mình!</p>
 </section>
 
 <section class="card">
@@ -46,7 +46,9 @@ textarea{resize:none;height:72px}
 
 <style>
 .qrcard{text-align:center}
-.qrbox{background:#fff;border-radius:16px;padding:14px;display:inline-block}
+.qrbox{background:#fff;border-radius:16px;padding:14px;display:inline-block;position:relative}
+.logo{position:absolute;left:50%;top:50%;width:21%;aspect-ratio:1;transform:translate(-50%,-50%);background:#fff;border-radius:50%;padding:4px}
+.logo img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .qrbox svg{display:block;width:240px;height:240px}
 .hint{color:var(--mut);font-size:13px;margin:10px 0 0}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);text-align:left}
@@ -58,7 +60,7 @@ textarea{resize:none;height:72px}
 .foot{text-align:center;color:var(--mut);font-size:12px;margin-top:18px}
 </style>
 <section class="card qrcard">
-  <div class="qrbox" id="qr"></div>
+  <div class="qrbox"><div id="qr"></div><div class="logo"><img alt="" src="data:image/jpeg;base64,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"></div></div>
   <p class="hint">Mở app ngân hàng, quét mã QR là tự điền sẵn số tiền. Nội dung chuyển khoản bạn ghi gì cũng được 💬</p>
 </section>
 
@@ -67,7 +69,7 @@ textarea{resize:none;height:72px}
   <div class="row"><div><small>Số tài khoản</small><b id="acc">0731000683886</b></div><button class="cp" data-c="acc">Sao chép</button></div>
   <div class="row"><div><small>Chủ tài khoản</small><b id="owner">NGUYEN DUC THOA</b></div></div>
 </section>
-<p class="foot">Mỗi sự ủng hộ đều là động lực để mình làm thêm nhiều thứ hay ho 💖</p>
+<p class="foot">Mỗi hạt gạo góp vào đều là động lực để mình làm thêm nhiều thứ hay ho 💖</p>
 </main>
 
 <script>//---------------------------------------------------------------------
@@ -2376,7 +2378,7 @@ var BANK_BIN=BK[1], ACC=(Q.get("stk")||"0731000683886").replace(/\D/g,"")||"0731
 var OWNER=(Q.get("ten")||"NGUYEN DUC THOA").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,"d").replace(/[^A-Za-z ]/g,"").toUpperCase().trim().slice(0,40);
 var SHOW=(Q.get("hien")||"Thoả").slice(0,20), PRESETS=[10000,20000,50000,100000,200000,500000];
 document.getElementById("bankname").textContent=BK[0];document.getElementById("acc").textContent=ACC;document.getElementById("owner").textContent=OWNER;
-document.getElementById("title").textContent="Ủng hộ "+SHOW+" ☕";document.getElementById("av").textContent=SHOW.charAt(0).toUpperCase();document.title="Ủng hộ "+SHOW;
+document.getElementById("av").textContent=SHOW.charAt(0).toUpperCase();document.title="Góp gạo nuôi em";
 var $=function(i){return document.getElementById(i)};
 function noAccent(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").replace(/[^A-Za-z0-9 ]/g,"").replace(/\s+/g," ").trim();}
 function tlv(id,v){return id+String(v.length).padStart(2,"0")+v;}
@@ -2397,7 +2399,7 @@ function update(){
   var a=amt();
   [].forEach.call(chips.children,function(c,i){c.classList.toggle("on",PRESETS[i]===a);});
   var info="";
-  var qr=qrcode(0,"M");qr.addData(payload(a,info));qr.make();
+  var qr=qrcode(0,"H");qr.addData(payload(a,info));qr.make();
   $("qr").innerHTML=qr.createSvgTag({cellSize:4,margin:0,scalable:true});
 }
 amountEl.addEventListener("input",function(){var d=amountEl.value.replace(/\D/g,"");amountEl.value=d?parseInt(d,10).toLocaleString("vi-VN"):"";update();});
