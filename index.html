@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ủng hộ Thoả</title>
-<meta name="claude:search" content="Trang donate đơn giản bằng tiếng Việt: chọn số tiền, nhập tên và lời nhắn, rồi quét mã VietQR để chuyển khoản vào tài khoản Vietcombank. Có nút sao chép số tài khoản và nội dung chuyển khoản. Giao diện tối, một cột, dùng trên điện thoại.">
+<meta name="claude:search" content="Trang donate đơn giản bằng tiếng Việt: chọn số tiền rồi quét mã VietQR để chuyển khoản vào tài khoản Vietcombank. Có nút sao chép số tài khoản và nội dung chuyển khoản. Giao diện tối, một cột, dùng trên điện thoại.">
 <style>
 :root{--bg:#0b1020;--card:#141b34;--line:#26305a;--tx:#eef1ff;--mut:#9aa5d1;--ac:#ff5c8a;--ac2:#ffb347}
 *{box-sizing:border-box}
@@ -37,18 +37,10 @@ textarea{resize:none;height:72px}
 </section>
 
 <section class="card">
-  <div class="f">
+  <div class="f" style="margin-bottom:0">
     <label>Chọn số tiền (VNĐ)</label>
     <div class="chips" id="chips"></div>
     <input id="amount" inputmode="numeric" placeholder="Hoặc nhập số tiền khác" autocomplete="off">
-  </div>
-  <div class="f">
-    <label for="name">Tên của bạn</label>
-    <input id="name" maxlength="20" placeholder="Ví dụ: Minh Anh" autocomplete="off">
-  </div>
-  <div class="f" style="margin-bottom:0">
-    <label for="msg">Lời nhắn (không bắt buộc)</label>
-    <textarea id="msg" maxlength="40" placeholder="Chúc bạn nhiều sức khoẻ..."></textarea>
   </div>
 </section>
 
@@ -67,14 +59,13 @@ textarea{resize:none;height:72px}
 </style>
 <section class="card qrcard">
   <div class="qrbox" id="qr"></div>
-  <p class="hint">Mở app ngân hàng, quét mã QR là tự điền sẵn số tiền và nội dung.</p>
+  <p class="hint">Mở app ngân hàng, quét mã QR là tự điền sẵn số tiền. Nội dung chuyển khoản bạn ghi gì cũng được 💬</p>
 </section>
 
 <section class="card">
   <div class="row"><div><small>Ngân hàng</small><b id="bankname">Vietcombank</b></div></div>
   <div class="row"><div><small>Số tài khoản</small><b id="acc">0731000683886</b></div><button class="cp" data-c="acc">Sao chép</button></div>
   <div class="row"><div><small>Chủ tài khoản</small><b id="owner">NGUYEN DUC THOA</b></div></div>
-  <div class="row"><div><small>Nội dung chuyển khoản</small><b id="info"></b></div><button class="cp" data-c="info">Sao chép</button></div>
 </section>
 <p class="foot">Mỗi sự ủng hộ đều là động lực để mình làm thêm nhiều thứ hay ho 💖</p>
 </main>
@@ -2398,19 +2389,18 @@ function payload(amount,info){
   if(info)p+=tlv("62",tlv("08",info));
   p+="6304";return p+crc16(p);
 }
-var amountEl=$("amount"),nameEl=$("name"),msgEl=$("msg"),chips=$("chips");
+var amountEl=$("amount"),chips=$("chips");
 PRESETS.forEach(function(v){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=(v/1000)+"k";b.onclick=function(){amountEl.value=v.toLocaleString("vi-VN");update();};chips.appendChild(b);});
 function amt(){return parseInt(amountEl.value.replace(/\D/g,""),10)||0;}
-function infoText(){var n=noAccent(nameEl.value),m=noAccent(msgEl.value);return ("DONATE "+n+" "+m).trim().slice(0,50);}
+function infoText(){return "";}
 function update(){
   var a=amt();
   [].forEach.call(chips.children,function(c,i){c.classList.toggle("on",PRESETS[i]===a);});
-  var info=infoText();$("info").textContent=info;
+  var info="";
   var qr=qrcode(0,"M");qr.addData(payload(a,info));qr.make();
   $("qr").innerHTML=qr.createSvgTag({cellSize:4,margin:0,scalable:true});
 }
 amountEl.addEventListener("input",function(){var d=amountEl.value.replace(/\D/g,"");amountEl.value=d?parseInt(d,10).toLocaleString("vi-VN"):"";update();});
-nameEl.addEventListener("input",update);msgEl.addEventListener("input",update);
 [].forEach.call(document.querySelectorAll(".cp"),function(b){b.onclick=function(){
   var t=$(b.dataset.c).textContent;
   try{navigator.clipboard.writeText(t).then(function(){ok(b)},function(){fb(t,b)});}catch(e){fb(t,b);}
