@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tạo link donate</title>
+<style>
+body{margin:0;min-height:100vh;background:#0b1020;color:#eef1ff;font:16px/1.5 system-ui,sans-serif;display:flex;justify-content:center;padding:24px 16px}
+.w{width:100%;max-width:440px}h1{font-size:24px}label{display:block;font-size:13px;color:#9aa5d1;margin:14px 0 6px;font-weight:600}
+input,select,button{width:100%;font:inherit;border-radius:12px;padding:12px 14px;border:1px solid #26305a;background:#0e1430;color:#eef1ff}
+button{background:linear-gradient(135deg,#ff5c8a,#ffb347);color:#1a1020;font-weight:800;margin-top:18px;border:0;cursor:pointer}
+#out{word-break:break-all;margin-top:16px;padding:12px;border:1px dashed #26305a;border-radius:12px;display:none}
+a{color:#ffb347}
+</style></head><body><div class="w">
+<h1>Tạo link donate của bạn</h1>
+<label>Ngân hàng</label><select id="b"></select>
+<label>Số tài khoản</label><input id="s" inputmode="numeric" placeholder="0123456789">
+<label>Tên chủ tài khoản (đúng như ngân hàng)</label><input id="t" placeholder="NGUYEN VAN A">
+<label>Tên hiển thị trên trang</label><input id="h" placeholder="Tên của bạn">
+<button id="go">Tạo link</button><div id="out"></div></div>
+<script>
+var B={VCB:"Vietcombank",MB:"MB Bank",TCB:"Techcombank",ACB:"ACB",BIDV:"BIDV",CTG:"VietinBank",AGR:"Agribank",VPB:"VPBank",TPB:"TPBank",STB:"Sacombank",VIB:"VIB",SHB:"SHB",HDB:"HDBank",OCB:"OCB",MSB:"MSB",SSB:"SeABank",EIB:"Eximbank",LPB:"LPBank"};
+var b=document.getElementById("b");for(var k in B){var o=document.createElement("option");o.value=k;o.textContent=B[k];b.appendChild(o);}
+document.getElementById("go").onclick=function(){
+ var u=new URL("index.html",location.href);
+ u.searchParams.set("bank",b.value);u.searchParams.set("stk",document.getElementById("s").value.replace(/\D/g,""));
+ u.searchParams.set("ten",document.getElementById("t").value);u.searchParams.set("hien",document.getElementById("h").value);
+ var o=document.getElementById("out");o.style.display="block";o.textContent="";var a=document.createElement("a");a.href=u.href;a.textContent=u.href;o.appendChild(a);};
+</script></body></html>
