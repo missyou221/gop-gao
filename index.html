@@ -2377,6 +2377,7 @@ var Q=new URLSearchParams(location.search),BK=BANKS[(Q.get("bank")||"VCB").toUpp
 var BANK_BIN=BK[1], ACC=(Q.get("stk")||"0731000683886").replace(/\D/g,"")||"0731000683886";
 var OWNER=(Q.get("ten")||"NGUYEN DUC THOA").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,"d").replace(/[^A-Za-z ]/g,"").toUpperCase().trim().slice(0,40);
 var SHOW=(Q.get("hien")||"Thoả").slice(0,20), PRESETS=[10000,20000,50000,100000,200000,500000];
+(function(){var lg=document.querySelector(".logo");if(Q.has("stk")){var L=Q.get("logo");if(L&&/^[A-Za-z0-9_-]{20,9000}$/.test(L)){var s=L.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";lg.firstChild.src="data:image/jpeg;base64,"+s;}else lg.style.display="none";}})();
 document.getElementById("bankname").textContent=BK[0];document.getElementById("acc").textContent=ACC;document.getElementById("owner").textContent=OWNER;
 document.getElementById("av").textContent=SHOW.charAt(0).toUpperCase();document.title="Góp gạo nuôi em";
 var $=function(i){return document.getElementById(i)};
