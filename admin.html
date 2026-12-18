@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Công tắc nhận ủng hộ</title>
+<style>
+:root{--bg:#FBF3E4;--card:#FFF8EC;--ink:#3B2A1E;--mut:#6B5440;--line:#E3D2B3;--ac:#B5432C;--ok:#2F6B3F}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;padding:28px 18px 48px}
+.wrap{width:100%;max-width:430px}
+h1{font-size:24px;margin:0 0 4px}
+p{margin:6px 0}
+.mut{color:var(--mut);font-size:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:20px;margin-top:16px}
+label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:14px 0 6px}
+input,textarea{width:100%;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);padding:12px 14px;font:inherit}
+textarea{height:84px;resize:none}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid #E9B44C;outline-offset:2px}
+button{font:700 16px system-ui,sans-serif;border:0;border-radius:999px;cursor:pointer}
+.main{width:100%;height:56px;background:var(--ac);color:#FFF8EC;margin-top:16px}
+.link{background:none;color:var(--mut);text-decoration:underline;font-weight:600;font-size:14px;margin-top:14px;padding:0}
+.big{width:100%;min-height:92px;border-radius:28px;font-size:20px;color:#fff}
+.big.on{background:var(--ok)}
+.big.off{background:#7A6A5C}
+.msg{margin-top:12px;font-size:14px;min-height:20px}
+.err{color:#A12A1A}.good{color:var(--ok)}
+[hidden]{display:none!important}
+ol{padding-left:20px;margin:8px 0;font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>Công tắc nhận ủng hộ</h1>
+<p class="mut">Trang riêng của bạn. Bật hoặc tắt trang góp gạo chỉ bằng một nút bấm.</p>
+
+<section class="card" id="setup" hidden>
+  <b>Cài đặt lần đầu (chỉ làm một lần)</b>
+  <ol>
+    <li>Mở github.com → ảnh đại diện → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.</li>
+    <li>Repository access: chọn Only select repositories rồi chọn đúng repo của trang góp gạo.</li>
+    <li>Permissions → Repository permissions → Contents: Read and write.</li>
+    <li>Bấm Generate token, chép mã dán vào ô dưới.</li>
+  </ol>
+  <label for="repo">Repo (chủ/tên)</label>
+  <input id="repo" value="missyou221/gop-gao" autocomplete="off" autocapitalize="off">
+  <label for="tok">Mã token vừa tạo</label>
+  <input id="tok" type="password" autocomplete="off" placeholder="github_pat_...">
+  <button class="main" id="save" type="button">Lưu và vào</button>
+  <p class="msg err" id="setupmsg"></p>
+</section>
+
+<section class="card" id="panel" hidden>
+  <p class="mut">Trạng thái hiện tại</p>
+  <button class="big" id="toggle" type="button">Đang tải...</button>
+  <label for="note">Lời nhắn khi tắt</label>
+  <textarea id="note" maxlength="140"></textarea>
+  <button class="main" id="savenote" type="button" style="height:46px;margin-top:10px">Lưu lời nhắn</button>
+  <p class="msg" id="msg" role="status"></p>
+  <button class="link" id="forget" type="button">Đổi mã token hoặc repo</button>
+</section>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var KEY="gopgao-admin",cfg=null,sha="",cur=null;
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}}
+function store(v){try{if(v)localStorage.setItem(KEY,JSON.stringify(v));else localStorage.removeItem(KEY)}catch(e){}}
+function say(t,bad){var m=$("msg");m.textContent=t;m.className="msg "+(bad?"err":"good")}
+function api(path,opt){opt=opt||{};opt.headers=Object.assign({"Accept":"application/vnd.github+json","Authorization":"Bearer "+cur.tok},opt.headers||{});
+  return fetch("https://api.github.com/repos/"+cur.repo+"/contents/"+path,opt).then(function(r){
+    if(r.status===401||r.status===403)throw new Error("Mã token không đúng hoặc chưa đủ quyền (cần Contents: Read and write).");
+    if(r.status===404)throw new Error("Không tìm thấy repo hoặc file config.json. Kiểm tra lại tên repo.");
+    if(!r.ok)throw new Error("GitHub báo lỗi "+r.status+".");return r.json()})}
+function utf8dec(b64){var s=atob(b64.replace(/\s/g,"")),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new TextDecoder().decode(a)}
+function utf8enc(t){var a=new TextEncoder().encode(t),s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)}
+function draw(){var on=cfg.nhan_donate!==false,b=$("toggle");
+  b.className="big "+(on?"on":"off");b.textContent=on?"ĐANG NHẬN ỦNG HỘ · bấm để TẮT":"ĐANG TẮT · bấm để BẬT";
+  $("note").value=cfg.thong_bao_tat||""}
+function read(){return api("config.json").then(function(d){sha=d.sha;cfg=JSON.parse(utf8dec(d.content));draw()})}
+function write(next,done,label){
+  var body={message:label||("Công tắc: "+(next.nhan_donate===false?"tắt":"bật")+" nhận ủng hộ"),content:utf8enc(JSON.stringify(next,null,2)+"\n"),sha:sha};
+  return api("config.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(d){
+    sha=d.content.sha;cfg=next;draw();say(done)}).catch(function(e){say(e.message,true)})}
+function enter(){$("setup").hidden=true;$("panel").hidden=false;say("");read().catch(function(e){say(e.message,true);$("toggle").textContent="Không đọc được"})}
+$("save").onclick=function(){var repo=$("repo").value.trim(),tok=$("tok").value.trim();
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||tok.length<20){$("setupmsg").textContent="Hãy điền đúng tên repo và mã token.";return}
+  cur={repo:repo,tok:tok};store(cur);$("tok").value="";enter()};
+$("toggle").onclick=function(){if(!cfg)return;var next=Object.assign({},cfg,{nhan_donate:cfg.nhan_donate===false});
+  say("Đang lưu...");write(next,next.nhan_donate===false?"Đã tắt. Trang sẽ đổi sau khoảng 1 phút.":"Đã bật. Trang sẽ đổi sau khoảng 1 phút.")};
+$("savenote").onclick=function(){if(!cfg)return;say("Đang lưu...");write(Object.assign({},cfg,{thong_bao_tat:$("note").value.trim()}),"Đã lưu lời nhắn.","Cập nhật lời nhắn khi tắt")};
+$("forget").onclick=function(){store(null);cur=null;$("panel").hidden=true;$("setup").hidden=false};
+cur=load();if(cur&&cur.repo&&cur.tok)enter();else $("setup").hidden=false;
+})();
+</script>
+</body>
+</html>
